@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: comra-memory
+    runtime: python
+    plan: starter
+    autoDeployTrigger: off
+    numInstances: 1
+    buildCommand: python -m zipfile -e comra-runtime.zip service
+    startCommand: python -B service/app.py --no-browser
+    healthCheckPath: /healthz
+    disk:
+      name: memory
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.14"
+      - key: COMRA_HOST
+        value: 0.0.0.0
+      - key: COMRA_DATA_DIR
+        value: /var/data
+      - key: COMRA_ACCESS_TOKEN
+        generateValue: true
+      - key: COMRA_OWNER_TOKEN
+        generateValue: true
